@@ -1,0 +1,87 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Wall",
+      "-Icommon",
+      "-I/home/jay/orbital-output-calc",
+      "-Wextra",
+      "-pedantic",
+      "-o",
+      "orbit",
+      "./common/smalloc.c"
+    ],
+    "directory": "/home/jay/orbital-output-calc",
+    "file": "/home/jay/orbital-output-calc/common/smalloc.c",
+    "output": "/home/jay/orbital-output-calc/orbit"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Wall",
+      "-Icommon",
+      "-I/home/jay/orbital-output-calc",
+      "-Wextra",
+      "-pedantic",
+      "-o",
+      "orbit",
+      "./main.c"
+    ],
+    "directory": "/home/jay/orbital-output-calc",
+    "file": "/home/jay/orbital-output-calc/main.c",
+    "output": "/home/jay/orbital-output-calc/orbit"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Wall",
+      "-Icommon",
+      "-I/home/jay/orbital-output-calc",
+      "-Wextra",
+      "-pedantic",
+      "-o",
+      "orbit",
+      "./Engine.c"
+    ],
+    "directory": "/home/jay/orbital-output-calc",
+    "file": "/home/jay/orbital-output-calc/Engine.c",
+    "output": "/home/jay/orbital-output-calc/orbit"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Wall",
+      "-Icommon",
+      "-I/home/jay/orbital-output-calc",
+      "-Wextra",
+      "-pedantic",
+      "-o",
+      "orbit",
+      "./JsonRead.c"
+    ],
+    "directory": "/home/jay/orbital-output-calc",
+    "file": "/home/jay/orbital-output-calc/JsonRead.c",
+    "output": "/home/jay/orbital-output-calc/orbit"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Wall",
+      "-Icommon",
+      "-I/home/jay/orbital-output-calc",
+      "-Wextra",
+      "-pedantic",
+      "-o",
+      "orbit",
+      "./Getter.c"
+    ],
+    "directory": "/home/jay/orbital-output-calc",
+    "file": "/home/jay/orbital-output-calc/Getter.c",
+    "output": "/home/jay/orbital-output-calc/orbit"
+  }
+]

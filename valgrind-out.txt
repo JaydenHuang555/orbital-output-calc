@@ -1,0 +1,201 @@
+==73607== Memcheck, a memory error detector
+==73607== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==73607== Using Valgrind-3.25.1-4441567fbe-20250520 and LibVEX; rerun with -h for copyright info
+==73607== Command: ./orbit example.jsonc
+==73607== 
+--73607-- Valgrind options:
+--73607--    --leak-check=full
+--73607--    --show-leak-kinds=all
+--73607--    --track-origins=yes
+--73607--    --verbose
+--73607-- Contents of /proc/version:
+--73607--   Linux version 6.15.9-arch1-1 (linux@archlinux) (gcc (GCC) 15.1.1 20250729, GNU ld (GNU Binutils) 2.45.0) #1 SMP PREEMPT_DYNAMIC Sat, 02 Aug 2025 01:20:06 +0000
+--73607-- 
+--73607-- Arch and hwcaps: AMD64, LittleEndian, amd64-cx16-lzcnt-rdtscp-sse3-ssse3-avx-avx2-bmi-f16c-rdrand-rdseed-fma
+--73607-- Page sizes: currently 4096, max supported 4096
+--73607-- Valgrind library directory: /usr/lib/valgrind
+--73607-- Reading syms from /home/jay/orbital-output-calc/orbit
+--73607-- Reading syms from /usr/lib/ld-linux-x86-64.so.2
+==73607== Downloading debug info for /usr/lib/ld-linux-x86-64.so.2...
+--73607--   Considering /home/jay/.cache/debuginfod_client/3c389b0ca2065376d7c2b8a45062c7a0b1382d3f/debuginfo ..
+--73607--   .. CRC is valid
+==73607== Successfully downloaded debug file for /usr/lib/ld-linux-x86-64.so.2
+--73607-- Reading syms from /usr/lib/valgrind/memcheck-amd64-linux
+--73607--    object doesn't have a dynamic symbol table
+--73607-- Scheduler: using generic scheduler lock implementation.
+--73607-- Reading suppressions file: /usr/lib/valgrind/default.supp
+==73607== embedded gdbserver: reading from /tmp/vgdb-pipe-from-vgdb-to-73607-by-jay-on-???
+==73607== embedded gdbserver: writing to   /tmp/vgdb-pipe-to-vgdb-from-73607-by-jay-on-???
+==73607== embedded gdbserver: shared mem   /tmp/vgdb-pipe-shared-mem-vgdb-73607-by-jay-on-???
+==73607== 
+==73607== TO CONTROL THIS PROCESS USING vgdb (which you probably
+==73607== don't want to do, unless you know exactly what you're doing,
+==73607== or are doing some strange experiment):
+==73607==   /usr/lib/valgrind/../../bin/vgdb --pid=73607 ...command...
+==73607== 
+==73607== TO DEBUG THIS PROCESS USING GDB: start GDB like this
+==73607==   /path/to/gdb ./orbit
+==73607== and then give GDB the following command
+==73607==   target remote | /usr/lib/valgrind/../../bin/vgdb --pid=73607
+==73607== --pid is optional if only one valgrind process is running
+==73607== 
+==73607== Downloading debug info for /usr/lib/valgrind/memcheck-amd64-linux...
+--73607--   Considering /home/jay/.cache/debuginfod_client/3c005ca7b449e454e150275fb1082075f5f8c922/debuginfo ..
+--73607--   .. CRC is valid
+==73607== Successfully downloaded debug file for /usr/lib/valgrind/memcheck-amd64-linux
+--73607-- Warning: cross-CU LIMITATION: some inlined fn names
+--73607-- might be shown as UnknownInlinedFun
+--73607-- REDIR: 0x4027de0 (ld-linux-x86-64.so.2:strlen) redirected to 0x58240112 (vgPlain_amd64_linux_REDIR_FOR_strlen)
+--73607-- REDIR: 0x4026780 (ld-linux-x86-64.so.2:strcmp) redirected to 0x5824012c (vgPlain_amd64_linux_REDIR_FOR_strcmp)
+--73607-- REDIR: 0x4026550 (ld-linux-x86-64.so.2:index) redirected to 0x58240165 (vgPlain_amd64_linux_REDIR_FOR_index)
+--73607-- REDIR: 0x40258e0 (ld-linux-x86-64.so.2:bcmp) redirected to 0x58240147 (vgPlain_amd64_linux_REDIR_FOR_memcmp)
+--73607-- Reading syms from /usr/lib/valgrind/vgpreload_core-amd64-linux.so
+--73607-- Reading syms from /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so
+==73607== WARNING: new redirection conflicts with existing -- ignoring it
+--73607--     old: 0x04026780 (strcmp              ) R-> (0000.0) 0x5824012c vgPlain_amd64_linux_REDIR_FOR_strcmp
+==73607== Downloading debug info for /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so...
+--73607--   Considering /home/jay/.cache/debuginfod_client/f5b97e6fd5bf2c976c20b5c8b02e8c7afb493afe/debuginfo ..
+--73607--   .. CRC is valid
+==73607== Successfully downloaded debug file for /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so
+--73607--     new: 0x04026780 (strcmp              ) R-> (2016.0) 0x048542f0 strcmp
+==73607== WARNING: new redirection conflicts with existing -- ignoring it
+--73607--     old: 0x04027de0 (strlen              ) R-> (0000.0) 0x58240112 vgPlain_amd64_linux_REDIR_FOR_strlen
+--73607--     new: 0x04027de0 (strlen              ) R-> (2007.0) 0x04852e80 strlen
+--73607-- REDIR: 0x4025bb0 (ld-linux-x86-64.so.2:mempcpy) redirected to 0x4858a80 (mempcpy)
+--73607-- Reading syms from /usr/lib/libcjson.so.1.7.18
+--73607-- Reading syms from /usr/lib/libc.so.6
+==73607== Downloading debug info for /usr/lib/libc.so.6...
+--73607--   Considering /home/jay/.cache/debuginfod_client/1d7c9b9187cec4c03a504fccc917f9af55568a53/debuginfo ..
+--73607--   .. CRC is valid
+==73607== Successfully downloaded debug file for /usr/lib/libc.so.6
+--73607-- REDIR: 0x4027f80 (ld-linux-x86-64.so.2:strncmp) redirected to 0x4853a50 (strncmp)
+==73607== Downloading debug info for /usr/lib/valgrind/vgpreload_core-amd64-linux.so...
+--73607--   Considering /home/jay/.cache/debuginfod_client/f70ef12a2801170ee22c0d653145fe6c9d5026f7/debuginfo ..
+--73607--   .. CRC is valid
+==73607== Successfully downloaded debug file for /usr/lib/valgrind/vgpreload_core-amd64-linux.so
+--73607-- REDIR: 0x4944e00 (libc.so.6:strncasecmp) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4942090 (libc.so.6:mempcpy) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4958550 (libc.so.6:wcpncpy) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4942400 (libc.so.6:stpcpy) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x49bccc0 (libc.so.6:__memmove_chk) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4966ca0 (libc.so.6:wmemcmp) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4943050 (libc.so.6:strcat) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x49416a0 (libc.so.6:memcpy@@GLIBC_2.14) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x495a400 (libc.so.6:wcsncpy) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x49bcbb0 (libc.so.6:__memcpy_chk) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+==73607== WARNING: new redirection conflicts with existing -- ignoring it
+--73607--     old: 0x04a03d90 (__memcpy_chk_avx_una) R-> (2024.0) 0x04858460 __memmove_chk
+--73607--     new: 0x04a03d90 (__memcpy_chk_avx_una) R-> (2030.0) 0x04858b90 __memcpy_chk
+--73607-- REDIR: 0x4959b40 (libc.so.6:wcslen) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4942220 (libc.so.6:memset) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x495a470 (libc.so.6:wcsnlen) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4945100 (libc.so.6:strnlen) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4945180 (libc.so.6:strpbrk) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x49431c0 (libc.so.6:strcmp) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x49421a0 (libc.so.6:memrchr) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4958960 (libc.so.6:wcschr) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x49430c0 (libc.so.6:index) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x49451b0 (libc.so.6:rindex) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4958a00 (libc.so.6:wcscmp) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4942470 (libc.so.6:stpncpy) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4966c20 (libc.so.6:wmemchr) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4944fa0 (libc.so.6:strncmp) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x49424d0 (libc.so.6:strcasecmp) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x49442a0 (libc.so.6:strcspn) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4959920 (libc.so.6:wcscpy) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4944ea0 (libc.so.6:strncasecmp_l) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4943140 (libc.so.6:strchrnul) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x49415b0 (libc.so.6:bcmp) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4944230 (libc.so.6:strcpy) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4942570 (libc.so.6:strcasecmp_l) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4944d80 (libc.so.6:strlen) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4945040 (libc.so.6:strncpy) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4941f80 (libc.so.6:memmove) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+==73607== Preferring higher priority redirection:
+--73607--     old: 0x04a03dc0 (__memcpy_avx_unalign) R-> (2018.0) 0x048559a0 __memcpy_avx_unaligned_erms
+--73607--     new: 0x04a03dc0 (__memcpy_avx_unalign) R-> (2018.1) 0x04857730 memmove
+--73607-- REDIR: 0x4941530 (libc.so.6:memchr) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x49453b0 (libc.so.6:strspn) redirected to 0x483e1a0 (_vgnU_ifunc_wrapper)
+--73607-- REDIR: 0x4a089f0 (libc.so.6:__strrchr_avx2) redirected to 0x48525e0 (rindex)
+--73607-- REDIR: 0x493d980 (libc.so.6:malloc) redirected to 0x4849730 (malloc)
+==73607== Downloading debug info for /home/jay/orbital-output-calc/orbit...
+==73607== Server query failed: No such file or directory
+--73607-- REDIR: 0x4a05f60 (libc.so.6:__strchr_avx2) redirected to 0x4852860 (index)
+--73607-- REDIR: 0x4a047c0 (libc.so.6:__memset_avx2_unaligned_erms) redirected to 0x4857600 (memset)
+--73607-- REDIR: 0x493df70 (libc.so.6:free) redirected to 0x484c880 (free)
+--73607-- REDIR: 0x4a06b40 (libc.so.6:__strlen_avx2) redirected to 0x4852d60 (strlen)
+==73607== Downloading debug info for /usr/lib/libcjson.so.1.7.18...
+--73607--   Considering /home/jay/.cache/debuginfod_client/1fbb64a5168122f3a2a4cacb8f6dab35c6889b27/debuginfo ..
+--73607--   .. CRC is valid
+==73607== Successfully downloaded debug file for /usr/lib/libcjson.so.1.7.18
+--73607-- REDIR: 0x4a07c20 (libc.so.6:__strncmp_avx2) redirected to 0x4853820 (strncmp)
+--73607-- REDIR: 0x4a03d80 (libc.so.6:__mempcpy_avx_unaligned_erms) redirected to 0x4858640 (mempcpy)
+{
+  "team": "3",
+  "auto" : {
+    "leave" : false,
+    "transmission node" : {
+      "red" : {
+        "stacked" : 3,
+        "unstacked" : 0,
+        "bonus location" : 0
+      },
+      "blue" : {
+        "stacked" : 0,
+        "unstacked" : 0,
+        "bonus location" : 1
+      }
+    },
+    "power orb" : [
+      {
+        "stacked" : 0,
+        "unstacked" : 0
+      }
+    ],
+    "stablizer crate" : [
+      {
+        "stacked" : 0,
+        "unstacked" : 0
+      }
+    ]
+  },
+  "tele" : {
+    "transmission node" : {
+      "red" : {
+        "stacked" : 3,
+        "unstacked" : 0,
+        "bonus location" : true
+      },
+      "blue" : {
+        "stacked" : 0,
+        "unstacked" : 0,
+        "bonus location" : true
+      }
+    },
+    "power orb" : [
+      {
+        "stacked" : 0,
+        "unstacked" : 0
+      }
+    ],
+    "stablizer crate" : [
+      {
+        "stacked" : 0,
+        "unstacked" : 0
+      }
+    ]
+  },
+  "endgame" : {
+    "docked" : false,
+    "semidocked" : false
+  }
+}
+
+==73607== 
+==73607== HEAP SUMMARY:
+==73607==     in use at exit: 0 bytes in 0 blocks
+==73607==   total heap usage: 89 allocs, 89 frees, 13,765 bytes allocated
+==73607== 
+==73607== All heap blocks were freed -- no leaks are possible
+==73607== 
+==73607== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

@@ -1,0 +1,54 @@
+{
+  "team": "3",
+  "auto" : {
+    "leave" : false,
+    "transmission node" : {
+      "red" : {
+        "stacked" : 3,
+        "unstacked" : 0,
+        "bonus location" : 0 // 0 if false, 1 if true
+      },
+      "blue" : {
+        "stacked" : 0,
+        "unstacked" : 0,
+        "bonus location" : 1 // 0 if false, 1 if true
+      }
+    },
+    "power orb" : {
+      "stacked" : 3,
+      "unstacked" : 0
+    },
+    "stablizer crate" : {
+      "stacked" : 3,
+      "unstacked" : 0
+    }
+  },
+  "tele" : {
+    "transmission node" : {
+      "red" : {
+        "stacked" : 3,
+        "unstacked" : 0,
+        "bonus location" : 0
+      },
+      "blue" : {
+        "stacked" : 0,
+        "unstacked" : 0,
+        "bonus location" : 0
+      }
+    },
+    "power orb" : {
+      "stacked" : 3,
+      "unstacked" : 2
+    }
+    ,
+    "stablizer crate" : {
+      "stacked" : 2,
+      "unstacked" : 3
+    }
+    
+  },
+  "endgame" : {
+    "docked" : true,
+    "semidocked" : false
+  }
+}

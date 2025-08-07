@@ -1,0 +1,54 @@
+{
+  "team": "kjl",
+  "auto" : {
+    "leave" : false,
+    "transmission node" : {
+      "red" : {
+        "stacked" : 0,
+        "unstacked" : 0,
+        "bonus location" : 0
+      },
+      "blue" : {
+        "stacked" : 0,
+        "unstacked" : 0,
+        "bonus location" : 0
+      }
+    },
+    "power orb" : {
+      "stacked" : 0,
+      "unstacked" : 0
+    },
+    "stablizer crate" : {
+      "stacked" : 0,
+      "unstacked" : 0
+    }
+  },
+  "tele" : {
+    "transmission node" : {
+      "red" : {
+        "stacked" : 0,
+        "unstacked" : 0,
+        "bonus location" : 0
+      },
+      "blue" : {
+        "stacked" : 0,
+        "unstacked" : 0,
+        "bonus location" : 0
+      }
+    },
+    "power orb" : {
+      "stacked" : 0,
+      "unstacked" : 0
+    }
+    ,
+    "stablizer crate" : {
+      "stacked" : 0,
+      "unstacked" : 0
+    }
+    
+  },
+  "endgame" : {
+    "docked" : false,
+    "semidocked" : false
+  }
+}

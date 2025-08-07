@@ -1,0 +1,99 @@
+#include "Data.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+#include "cjson/cJSON.h"
+
+static struct PowerOrbData_t parse_stackdata(cJSON *item) {
+  struct PowerOrbData_t data = {0};
+  if (item) {
+    cJSON *stacked = cJSON_GetObjectItem(item, "stacked");
+    cJSON *unstacked = cJSON_GetObjectItem(item, "unstacked");
+    if (stacked) data.stacked = stacked->valueint;
+    if (unstacked) data.unstacked = unstacked->valueint;
+  }
+  return data;
+}
+
+static struct TransmissionNodeData_t parse_transmission_node(cJSON *item) {
+  struct TransmissionNodeData_t node = {0};
+  if (item) {
+    cJSON *stacked = cJSON_GetObjectItem(item, "stacked");
+    cJSON *unstacked = cJSON_GetObjectItem(item, "unstacked");
+    cJSON *location = cJSON_GetObjectItem(item, "location");
+
+    if (stacked) node.stacked = stacked->valueint;
+    if (unstacked) node.unstacked = unstacked->valueint;
+    if (location && cJSON_IsNumber(location)) {
+      node.bonus_location = location->valueint;
+      // strncpy(node.location, location->valuestring, sizeof(node.location) - 1);
+    }
+  }
+  return node;
+}
+
+struct OrbitalReactData_t ParseOrbitalJson(const char *contents) {
+  struct OrbitalReactData_t result = {0};
+  cJSON *root = cJSON_Parse(contents);
+  if (!root) return result;
+
+  // Team
+  cJSON *team = cJSON_GetObjectItem(root, "team");
+  if (team && cJSON_IsString(team)) {
+    result.team = atoi(team->valuestring);
+  }
+
+  // Auto phase
+  cJSON *auto_obj = cJSON_GetObjectItem(root, "auto");
+  if (auto_obj) {
+    cJSON *leave = cJSON_GetObjectItem(auto_obj, "leave");
+    if (leave) result.autoPhase.leave = leave->valueint;
+
+    cJSON *tn = cJSON_GetObjectItem(auto_obj, "transmission node");
+    if (tn) {
+      result.autoPhase.red = parse_transmission_node(cJSON_GetObjectItem(tn, "red"));
+      result.autoPhase.blue = parse_transmission_node(cJSON_GetObjectItem(tn, "blue"));
+    }
+
+    cJSON *power_orb = cJSON_GetObjectItem(auto_obj, "power orb");
+    if (cJSON_IsArray(power_orb)) {
+      result.autoPhase.powerOrb = parse_stackdata(cJSON_GetArrayItem(power_orb, 0));
+    }
+
+    cJSON *stab = cJSON_GetObjectItem(auto_obj, "stablizer crate");
+    if (cJSON_IsArray(stab)) {
+      result.autoPhase.stabilizerCrate = parse_stackdata(cJSON_GetArrayItem(stab, 0));
+    }
+  }
+
+  // Tele phase
+  cJSON *tele_obj = cJSON_GetObjectItem(root, "tele");
+  if (tele_obj) {
+    cJSON *transmit = cJSON_GetObjectItem(tele_obj, "transmit");
+    if (transmit) result.telePhase.transmit = transmit->valueint;
+
+    cJSON *power_orb = cJSON_GetObjectItem(tele_obj, "power orb");
+    if (cJSON_IsArray(power_orb)) {
+      result.telePhase.powerOrb = parse_stackdata(cJSON_GetArrayItem(power_orb, 0));
+    }
+
+    cJSON *stab = cJSON_GetObjectItem(tele_obj, "stablizer crate");
+    if (cJSON_IsArray(stab)) {
+      result.telePhase.stabilizerCrate = parse_stackdata(cJSON_GetArrayItem(stab, 0));
+    }
+  }
+
+  // Endgame phase
+  cJSON *endgame = cJSON_GetObjectItem(root, "endgame");
+  if (endgame) {
+    cJSON *docked = cJSON_GetObjectItem(endgame, "docked");
+    cJSON *semidocked = cJSON_GetObjectItem(endgame, "semidocked");
+
+    if (docked) result.endgame.docked = docked->valueint;
+    if (semidocked) result.endgame.semiDocked = semidocked->valueint;
+  }
+
+  cJSON_Delete(root);
+  return result;
+}
